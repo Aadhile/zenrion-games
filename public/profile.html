@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Account &amp; Players · Zenrion Games</title>
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div class="topbar-left">
+          <div class="search-wrap">
+            <span class="search-icon">&#128269;</span>
+            <input class="search-input" type="search" placeholder="Search store &amp; library…" onkeydown="if(event.key==='Enter') window.location.href='/?tab=browse';" />
+          </div>
+        </div>
+        <a class="user-chip" id="topbar-user" href="/profile.html"></a>
+      </div>
+
+      <div class="page-header">
+        <h2>My Epic Account</h2>
+        <p>Your account details, returned without password hashes or authentication secrets.</p>
+      </div>
+      <div class="result-card" id="myProfileCard"></div>
+      <p class="form-note" style="text-align:left;margin-top:10px;">
+        <a href="#" id="toggleRaw" style="color:var(--accent-hover);text-decoration:none;">Show raw API response &#9662;</a>
+      </p>
+      <pre id="rawResponse" style="display:none;background:var(--bg-elevated);border:1px solid var(--border);border-radius:8px;padding:14px;font-size:12px;color:var(--text-secondary);overflow:auto;max-width:560px;"></pre>
+
+      <div class="page-header" style="margin-top:34px;">
+        <h2>Look up a player</h2>
+        <p>You can view your own profile. Administrators can look up other player profiles.</p>
+      </div>
+      <div class="lookup-row">
+        <input id="lookupId" type="number" placeholder="Player ID" value="2" />
+        <button onclick="lookupProfile()">View profile</button>
+      </div>
+      <div class="result-card" id="lookupResult" style="display:none;"></div>
+    </main>
+  </div>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/games-ui.js"></script>
+  <script src="/js/profile.js"></script>
+</body>
+</html>

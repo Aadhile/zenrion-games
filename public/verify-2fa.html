@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Verify it's you · Zenrion Games</title>
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="auth-shell">
+    <div class="auth-card">
+      <div class="auth-logo">
+        <a href="/" style="display:flex;align-items:center;gap:10px;text-decoration:none;">
+          <img src="/images/logo.jpg" alt="Zenrion Games" />
+          <span class="brand-word">Zenrion Games</span>
+        </a>
+      </div>
+      <h1>Two-Factor Sign In</h1>
+      <p class="auth-sub" id="subText">Enter the 6-digit code for your account.</p>
+
+      <div class="alert" id="errorBox"></div>
+
+      <form id="otpForm">
+        <div class="field">
+          <label for="code">Verification code</label>
+          <input id="code" name="code" class="otp-input" maxlength="6" inputmode="numeric" placeholder="······" />
+        </div>
+        <button class="btn btn-primary" type="submit">Verify &amp; Continue</button>
+      </form>
+
+      <p class="form-note">Enter the current 6-digit code from your authenticator app.</p>
+    </div>
+  </div>
+
+  <script src="/js/verify2fa.js"></script>
+</body>
+</html>

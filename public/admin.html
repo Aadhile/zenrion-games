@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Admin Directory · Zenrion Games</title>
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div class="topbar-left">
+          <div class="search-wrap">
+            <span class="search-icon">&#128269;</span>
+            <input class="search-input" type="search" placeholder="Search store &amp; library…" onkeydown="if(event.key==='Enter') window.location.href='/?tab=browse';" />
+          </div>
+        </div>
+        <a class="user-chip" id="topbar-user" href="/profile.html"></a>
+      </div>
+
+      <div class="page-header">
+        <h2>User Directory</h2>
+        <p>Only administrators can access the user directory.</p>
+      </div>
+
+      <table class="data-table">
+        <thead>
+          <tr><th>ID</th><th>Username</th><th>Display name</th><th>Email</th><th>Role</th></tr>
+        </thead>
+        <tbody id="userRows"></tbody>
+      </table>
+    </main>
+  </div>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

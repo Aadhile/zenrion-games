@@ -1,0 +1,13 @@
+{
+  "name": "zenrion-games-vercel",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Vercel-ready deployment copy of the Zenrion Games frontend and serverless API.",
+  "scripts": {
+    "start": "node dev-server.js",
+    "dev": "node dev-server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sign in · Zenrion Games</title>
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="auth-shell">
+    <div class="auth-card">
+      <div class="auth-logo">
+        <a href="/" style="display:flex;align-items:center;gap:10px;text-decoration:none;">
+          <img src="/images/logo.jpg" alt="Zenrion Games" />
+          <span class="brand-word">Zenrion Games</span>
+        </a>
+      </div>
+      <h1>Sign in to Epic Launcher</h1>
+      <p class="auth-sub">Access your game store, library, and friends.</p>
+
+      <div class="alert" id="errorBox"></div>
+
+      <form id="loginForm">
+        <div class="field">
+          <label for="username">Username</label>
+          <input id="username" name="username" autocomplete="username" />
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" />
+        </div>
+        <button class="btn btn-primary" type="submit">Sign in</button>
+      </form>
+
+      <p class="form-note">Use the account credentials configured by your deployment administrator.</p>
+      <p class="form-note" style="margin-top:10px;">
+        <a href="/" style="color:var(--accent-hover);text-decoration:none;">&#8592; Back to Store &amp; Dashboard</a>
+      </p>
+    </div>
+  </div>
+
+  <script src="/js/login.js"></script>
+</body>
+</html>

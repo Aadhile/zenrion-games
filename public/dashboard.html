@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Store &amp; Launcher · Zenrion Games</title>
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div class="topbar-left">
+          <div class="search-wrap">
+            <span class="search-icon">&#128269;</span>
+            <input class="search-input" id="searchInput" type="search" placeholder="Search store &amp; library…" />
+          </div>
+          <div class="store-tabs" id="storeTabs">
+            <button class="store-tab active" data-tab="discover" type="button">Discover</button>
+            <button class="store-tab" data-tab="browse" type="button">Browse</button>
+            <button class="store-tab" data-tab="free" type="button">Free Games</button>
+            <button class="store-tab" data-tab="library" type="button">My Library</button>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <a class="topbar-login-btn" id="topbar-user" href="/login.html">
+            <span class="login-icon">&#128100;</span>
+            <span>Log In</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="content-grid">
+        <div>
+          <section class="hero-showcase" id="heroShowcase">
+            <div class="hero" id="hero"></div>
+            <div class="hero-spotlight-rail" id="spotlightRail"></div>
+          </section>
+
+          <section class="free-games-banner" id="freeGamesBanner">
+            <div class="section-header">
+              <h3 class="section-title">&#127873; Free Games</h3>
+              <span class="section-sub">Click any cover to inspect or play</span>
+            </div>
+            <div class="free-grid" id="freeGrid"></div>
+          </section>
+
+          <div class="section-header">
+            <h3 class="section-title" id="mainGridTitle">You Might Also Like</h3>
+            <span class="section-sub" id="mainGridSub">Click any game artwork to view details &amp; launch</span>
+          </div>
+          <div class="card-grid" id="recommendedGrid"></div>
+        </div>
+
+        <aside class="panel">
+          <div class="panel-head">
+            <h3>In Library</h3>
+            <span class="panel-count" id="libraryCount">0</span>
+          </div>
+          <div id="libraryList"></div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/games-ui.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>
