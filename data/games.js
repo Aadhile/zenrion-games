@@ -1,4 +1,10 @@
-// Static game catalog copied from the original training project.
+// data/db.js
+//
+// A plain in-memory "database" so the whole project runs with zero setup
+// (no SQL server, no Docker). It resets every time the server restarts —
+// that's fine for a training demo.
+
+const { hashPassword } = require('../lib/password');
 
 const gameCatalog = {
   'crimson-vanguard': {
@@ -219,4 +225,56 @@ const games = {
   catalog: Object.values(gameCatalog),
 };
 
-module.exports = { games };
+// NOTE ON "twoFactorCode": a real product would use a time-based code
+// (TOTP, via an authenticator app) or a freshly-generated one-time code
+// sent by SMS/email. This demo uses one fixed code per user instead, on
+// purpose, so the presentation can focus on the AUTHENTICATION-FLOW bug
+// (the app not actually requiring this step) rather than on OTP mechanics.
+const users = [
+  {
+    id: 1,
+    username: 'wall-e',
+    displayName: 'WALL-E',
+    email: 'wall-e@zenrion.games',
+    passwordHash: hashPassword('Password123!'),
+    twoFactorCode: '482913',
+    role: 'user',
+    joined: '2024-03-02',
+    library: games.library,
+  },
+  {
+    id: 2,
+    username: 'eve',
+    displayName: 'EVE',
+    email: 'eve@zenrion.games',
+    passwordHash: hashPassword('password456'),
+    twoFactorCode: '317650',
+    role: 'user',
+    joined: '2023-11-19',
+    library: games.evesLibrary,
+  },
+  {
+    id: 3,
+    username: 'admin',
+    displayName: 'Zenrion Admin',
+    email: 'admin@zenrion.games',
+    passwordHash: hashPassword('admin123'),
+    twoFactorCode: '905214',
+    role: 'admin',
+    joined: '2023-01-05',
+    library: [],
+  },
+  {
+    id: 4,
+    username: 'adam',
+    displayName: 'Adam',
+    email: 'adam@zenrion.games',
+    passwordHash: hashPassword('password123'),
+    twoFactorCode: '604281',
+    role: 'user',
+    joined: '2026-12-08',
+    library: [],
+  },
+];
+
+module.exports = { users, games };
